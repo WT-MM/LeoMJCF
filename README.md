@@ -37,7 +37,12 @@ export ONSHAPE_SECRET_KEY='your_secret_key'
 
 ### Quick Start
 ```bash
-python3 generate_robot.py https://cad.onshape.com/documents/your_document_id
+python generate_robot.py https://cad.onshape.com/documents/your_document_id
+```
+
+Then you can view the MJCF in Mujoco:
+```bash
+python -m mujoco.viewer --mjcf output/robot.mjcf
 ```
 
 ### What it does
