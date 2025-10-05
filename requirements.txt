@@ -1,2 +1,3 @@
 PyYAML>=6.0
-onshape[open3d]
+onshape[open3d,mujoco]
+omegaconf

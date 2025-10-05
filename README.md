@@ -2,6 +2,16 @@
 
 A single script to generate robot URDF and MJCF files from Onshape CAD models with proper joint and actuator metadata.
 
+## Make a virtual environment
+```
+python -m venv .venv
+```
+
+## Activate the virtual environment
+```
+source .venv/bin/activate
+```
+
 ## Features
 
 - **Single script** - Everything in one `generate_robot.py` file
