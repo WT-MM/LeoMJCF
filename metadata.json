@@ -1,6 +1,6 @@
 {
     "joint_name_to_metadata": {
-      "dof_fr": {
+      "front_left_hip_pitch": {
         "id": 1,
         "kp": "100.0",
         "kd": "8.284",
@@ -8,13 +8,13 @@
         "friction": null,
         "offset": null,
         "flipped": null,
-        "actuator_type": "robstride_03",
+        "actuator_type": "GO-M8010-6",
         "nn_id": 0,
         "soft_torque_limit": "42.0",
         "min_angle_deg": "-90.0",
         "max_angle_deg": "90.0"
       },
-      "dof_mid": {
+      "front_left_hip_roll": {
         "id": 2,
         "kp": "100.0",
         "kd": "8.257",
@@ -22,13 +22,13 @@
         "friction": null,
         "offset": null,
         "flipped": null,
-        "actuator_type": "robstride_03",
+        "actuator_type": "GO-M8010-6",
         "nn_id": 1,
         "soft_torque_limit": "42.0",
         "min_angle_deg": "-90.0",
         "max_angle_deg": "90.0"
       },
-      "dof_bottom": {
+      "front_left_knee_pitch": {
         "id": 3,
         "kp": "40.0",
         "kd": "0.945",
@@ -36,13 +36,13 @@
         "friction": null,
         "offset": null,
         "flipped": null,
-        "actuator_type": "robstride_02",
+        "actuator_type": "GO-M8010-6",
         "nn_id": 2,
         "soft_torque_limit": "11.9",
         "min_angle_deg": "-90.0",
         "max_angle_deg": "90.0"
       },
-      "dof_br": {
+      "front_right_hip_pitch": {
         "id": 4,
         "kp": "100.0",
         "kd": "8.284",
@@ -50,13 +50,13 @@
         "friction": null,
         "offset": null,
         "flipped": null,
-        "actuator_type": "robstride_03",
+        "actuator_type": "GO-M8010-6",
         "nn_id": 3,
         "soft_torque_limit": "42.0",
         "min_angle_deg": "-90.0",
         "max_angle_deg": "90.0"
       },
-      "dof_mid_2": {
+      "front_right_hip_roll": {
         "id": 5,
         "kp": "100.0",
         "kd": "8.257",
@@ -64,13 +64,13 @@
         "friction": null,
         "offset": null,
         "flipped": null,
-        "actuator_type": "robstride_03",
+        "actuator_type": "GO-M8010-6",
         "nn_id": 4,
         "soft_torque_limit": "42.0",
         "min_angle_deg": "-90.0",
         "max_angle_deg": "90.0"
       },
-      "dof_bottom_2": {
+      "front_right_knee_pitch": {
         "id": 6,
         "kp": "40.0",
         "kd": "0.945",
@@ -78,13 +78,13 @@
         "friction": null,
         "offset": null,
         "flipped": null,
-        "actuator_type": "robstride_02",
+        "actuator_type": "GO-M8010-6",
         "nn_id": 5,
         "soft_torque_limit": "11.9",
         "min_angle_deg": "-90.0",
         "max_angle_deg": "90.0"
       },
-      "dof_bl": {
+      "back_left_hip_pitch": {
         "id": 7,
         "kp": "100.0",
         "kd": "8.284",
@@ -92,13 +92,13 @@
         "friction": null,
         "offset": null,
         "flipped": null,
-        "actuator_type": "robstride_03",
+        "actuator_type": "GO-M8010-6",
         "nn_id": 6,
         "soft_torque_limit": "42.0",
         "min_angle_deg": "-90.0",
         "max_angle_deg": "90.0"
       },
-      "dof_mid_3": {
+      "back_left_hip_roll": {
         "id": 8,
         "kp": "100.0",
         "kd": "8.257",
@@ -106,13 +106,13 @@
         "friction": null,
         "offset": null,
         "flipped": null,
-        "actuator_type": "robstride_03",
+        "actuator_type": "GO-M8010-6",
         "nn_id": 7,
         "soft_torque_limit": "42.0",
         "min_angle_deg": "-90.0",
         "max_angle_deg": "90.0"
       },
-      "dof_bottom_3": {
+      "back_left_knee_pitch": {
         "id": 9,
         "kp": "40.0",
         "kd": "0.945",
@@ -120,13 +120,13 @@
         "friction": null,
         "offset": null,
         "flipped": null,
-        "actuator_type": "robstride_02",
+        "actuator_type": "GO-M8010-6",
         "nn_id": 8,
         "soft_torque_limit": "11.9",
         "min_angle_deg": "-90.0",
         "max_angle_deg": "90.0"
       },
-      "dof_fl": {
+      "back_right_hip_pitch": {
         "id": 10,
         "kp": "100.0",
         "kd": "8.284",
@@ -134,13 +134,13 @@
         "friction": null,
         "offset": null,
         "flipped": null,
-        "actuator_type": "robstride_03",
+        "actuator_type": "GO-M8010-6",
         "nn_id": 9,
         "soft_torque_limit": "42.0",
         "min_angle_deg": "-90.0",
         "max_angle_deg": "90.0"
       },
-      "dof_mid_4": {
+      "back_right_hip_roll": {
         "id": 11,
         "kp": "100.0",
         "kd": "8.257",
@@ -148,13 +148,13 @@
         "friction": null,
         "offset": null,
         "flipped": null,
-        "actuator_type": "robstride_03",
+        "actuator_type": "GO-M8010-6",
         "nn_id": 10,
         "soft_torque_limit": "42.0",
         "min_angle_deg": "-90.0",
         "max_angle_deg": "90.0"
       },
-      "dof_bottom_4": {
+      "back_right_knee_pitch": {
         "id": 12,
         "kp": "40.0",
         "kd": "0.945",
@@ -162,7 +162,7 @@
         "friction": null,
         "offset": null,
         "flipped": null,
-        "actuator_type": "robstride_02",
+        "actuator_type": "GO-M8010-6",
         "nn_id": 11,
         "soft_torque_limit": "11.9",
         "min_angle_deg": "-90.0",
@@ -170,61 +170,13 @@
       }
     },
     "actuator_type_to_metadata": {
-      "robstride_00": {
-        "actuator_type": "robstride_00",
+      "GO-M8010-6": {
+        "actuator_type": "GO-M8010-6",
         "sysid": "",
-        "max_torque": 14.0,
-        "armature": 0.001,
+        "max_torque": 23.7,
+        "armature": 0.002,
         "damping": 0.01,
-        "frictionloss": 0.1,
-        "vin": null,
-        "kt": null,
-        "R": null,
-        "max_velocity": 27.227,
-        "max_pwm": null,
-        "error_gain": null
-      },
-      "robstride_04": {
-        "actuator_type": "robstride_04",
-        "sysid": "",
-        "max_torque": 120.0,
-        "armature": 0.04,
-        "damping": 0.01,
-        "frictionloss": 0.2,
-        "vin": null,
-        "kt": null,
-        "R": null,
-        "max_velocity": 17.488,
-        "max_pwm": null,
-        "error_gain": null
-      },
-      "robstride_02": {
-        "actuator_type": "robstride_02",
-        "sysid": "",
-        "max_torque": 17.0,
-        "armature": 0.0042,
-        "damping": 0.01,
-        "frictionloss": 0.1,
-        "vin": null,
-        "kt": null,
-        "R": null,
-        "max_velocity": 37.699,
-        "max_pwm": null,
-        "error_gain": null
-      },
-      "robstride_03": {
-        "actuator_type": "robstride_03",
-        "sysid": "",
-        "max_torque": 60.0,
-        "armature": 0.02,
-        "damping": 0.01,
-        "frictionloss": 0.2,
-        "vin": null,
-        "kt": null,
-        "R": null,
-        "max_velocity": 18.849,
-        "max_pwm": null,
-        "error_gain": null
+        "max_velocity": 30.0
       }
     }
   }
