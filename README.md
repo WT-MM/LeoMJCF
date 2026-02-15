@@ -87,6 +87,12 @@ Contains joint and actuator metadata:
 python3 generate_robot.py https://cad.onshape.com/documents/0afe0ad929846e06863f474b/w/7f7253794ba1ef46ed6c3598/e/36757297106fbaaad0e637d5
 ```
 
+## Visualize
+To visualize, you can run 
+```
+python -m mujoco.viewer --mjcf path/to/your/.mjcf
+```
+
 ## Requirements
 
 - Python 3.11+
