@@ -1,4 +1,5 @@
 convex_collision_meshes: true
+shrink_collision_meshes: 0.9
 ignore_merging_fixed_joints:
   - "rf_foot"
   - "lf_foot"
@@ -99,7 +100,7 @@ mjcf_metadata:
     #     name: "right_foot_touch"
     add_floor: true
     height_offset: 0.2
-    visualize_collision_meshes: false
+    visualize_collision_meshes: true
 
 # This is for debugging purposes.
 # use_collision_meshes_as_visual_meshes: true

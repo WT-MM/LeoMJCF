@@ -1,0 +1,502 @@
+<?xml version="1.0" ?>
+<robot name="quadruped_assembly">
+  <link name="base">
+    <visual name="base_visual">
+      <geometry name="base_geometry">
+        <sphere radius="0.01"/>
+      </geometry>
+      <material name="base_material">
+        <color rgba="1 0 0 1"/>
+      </material>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+    </visual>
+    <inertial name="base_inertial">
+      <mass value="0.001"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+    </inertial>
+  </link>
+  <joint name="base_joint" type="fixed">
+    <parent link="base"/>
+    <child link="Chassis_Plate"/>
+    <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+  </joint>
+  <joint name="back_left_hip_roll" type="revolute">
+    <origin xyz="0.060325 0 -0.035300" rpy="0 0 -1.570796"/>
+    <parent link="Chassis_Plate"/>
+    <child link="Crescent_Mount_1"/>
+    <limit effort="23.7" velocity="30" lower="-0.523599" upper="0.523599"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <joint name="back_right_hip_roll" type="revolute">
+    <origin xyz="-0.059884 -0.000276 -0.038538" rpy="0 0 1.570796"/>
+    <parent link="Chassis_Plate"/>
+    <child link="Crescent_Mount_1_2"/>
+    <limit effort="23.7" velocity="30" lower="-0.523599" upper="0.523599"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <joint name="back_left_hip_pitch" type="revolute">
+    <origin xyz="0 0.021602 -0.054632" rpy="-1.570796 0.844114 3.141593"/>
+    <parent link="Crescent_Mount_1"/>
+    <child link="Actuator_Mount"/>
+    <limit effort="23.7" velocity="30" lower="-3.141593" upper="3.141593"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <joint name="front_right_hip_roll" type="revolute">
+    <origin xyz="-0.060325 0 0.264300" rpy="3.141593 0 1.570796"/>
+    <parent link="Chassis_Plate"/>
+    <child link="Crescent_Mount_1_3"/>
+    <limit effort="23.7" velocity="30" lower="-0.523599" upper="0.523599"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <joint name="front_left_hip_roll" type="revolute">
+    <origin xyz="0.060325 0 0.262775" rpy="-3.141593 0 1.570796"/>
+    <parent link="Chassis_Plate"/>
+    <child link="Crescent_Mount_1_4"/>
+    <limit effort="23.7" velocity="30" lower="-0.523599" upper="0.523599"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <joint name="back_right_hip_pitch" type="revolute">
+    <origin xyz="0 0.021602 -0.054632" rpy="-1.570796 0.726682 0"/>
+    <parent link="Crescent_Mount_1_2"/>
+    <child link="Actuator_Mount_2"/>
+    <limit effort="23.7" velocity="30" lower="-3.141593" upper="3.141593"/>
+    <axis xyz="0 0 -1"/>
+  </joint>
+  <joint name="front_left_hip_pitch" type="revolute">
+    <origin xyz="0 0.019602 -0.054632" rpy="-1.570796 -0.844114 0"/>
+    <parent link="Crescent_Mount_1_4"/>
+    <child link="Actuator_Mount_3"/>
+    <limit effort="23.7" velocity="30" lower="-3.141593" upper="3.141593"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <joint name="front_right_hip_pitch" type="revolute">
+    <origin xyz="0 -0.021602 -0.054632" rpy="1.570796 0.844114 0"/>
+    <parent link="Crescent_Mount_1_3"/>
+    <child link="Actuator_Mount_4"/>
+    <limit effort="23.7" velocity="30" lower="-3.141593" upper="3.141593"/>
+    <axis xyz="0 0 -1"/>
+  </joint>
+  <joint name="back_left_knee_pitch" type="revolute">
+    <origin xyz="0 0.117305 -0.063082" rpy="0 0 -1.570796"/>
+    <parent link="Actuator_Mount"/>
+    <child link="WCP_0783_Rev1"/>
+    <limit effort="23.7" velocity="30" lower="0" upper="1.570796"/>
+    <axis xyz="0 0 -1"/>
+  </joint>
+  <joint name="back_right_knee_pitch" type="revolute">
+    <origin xyz="-0.000276 0.117746 0.063082" rpy="-3.141593 0 0"/>
+    <parent link="Actuator_Mount_2"/>
+    <child link="WCP_0783_Rev1_2"/>
+    <limit effort="23.7" velocity="30" lower="0" upper="1.570796"/>
+    <axis xyz="0 0 -1"/>
+  </joint>
+  <joint name="front_left_knee_pitch" type="revolute">
+    <origin xyz="0 -0.117305 0.063082" rpy="-3.141593 0 1.570796"/>
+    <parent link="Actuator_Mount_3"/>
+    <child link="WCP_0783_Rev1_3"/>
+    <limit effort="23.7" velocity="30" lower="0" upper="1.570796"/>
+    <axis xyz="0 0 -1"/>
+  </joint>
+  <joint name="front_right_knee_pitch" type="revolute">
+    <origin xyz="-0.117746 -0.000276 0.063082" rpy="-3.141593 0 1.570796"/>
+    <parent link="Actuator_Mount_4"/>
+    <child link="WCP_0783_Rev1_4"/>
+    <limit effort="23.7" velocity="30" lower="0" upper="1.570796"/>
+    <axis xyz="0 0 -1"/>
+  </joint>
+  <joint name="lb_foot" type="fixed">
+    <origin xyz="0 -0.265760 -0.019662" rpy="-1.570796 0 0"/>
+    <parent link="WCP_0783_Rev1"/>
+    <child link="Ball_End_Effector"/>
+  </joint>
+  <joint name="rb_foot" type="fixed">
+    <origin xyz="-0.265760 0 -0.019975" rpy="-1.570796 0 -1.570796"/>
+    <parent link="WCP_0783_Rev1_2"/>
+    <child link="Ball_End_Effector_2"/>
+  </joint>
+  <joint name="lf_foot" type="fixed">
+    <origin xyz="0 -0.265760 -0.019662" rpy="-1.570796 0 0"/>
+    <parent link="WCP_0783_Rev1_3"/>
+    <child link="Ball_End_Effector_3"/>
+  </joint>
+  <joint name="rf_foot" type="fixed">
+    <origin xyz="-0.265760 0 -0.019975" rpy="-1.570796 0 -1.570796"/>
+    <parent link="WCP_0783_Rev1_4"/>
+    <child link="Ball_End_Effector_4"/>
+  </joint>
+  <link name="Chassis_Plate">
+    <visual name="Chassis_Plate_visual">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Chassis_Plate_geometry">
+        <mesh filename="meshes/Chassis_Plate.stl"/>
+      </geometry>
+      <material name="Chassis_Plate_material">
+        <color rgba="0.796078 0.823529 0.937255 1"/>
+      </material>
+    </visual>
+    <collision name="Chassis_Plate_collision">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Chassis_Plate_collision_geometry">
+        <mesh filename="meshes/Chassis_Plate_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial name="Chassis_Plate_inertial">
+      <mass value="3.288213"/>
+      <inertia ixx="0.052958" iyy="0.060712" izz="0.017463" ixy="-0.000009" ixz="-0.000030" iyz="-0.000019"/>
+      <origin xyz="0.000071 -0.000104 0.112886" rpy="0 0 0"/>
+    </inertial>
+  </link>
+  <link name="Crescent_Mount_1">
+    <visual name="Crescent_Mount_1_visual">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Crescent_Mount_1_geometry">
+        <mesh filename="meshes/Crescent_Mount_1.stl"/>
+      </geometry>
+      <material name="Crescent_Mount_1_material">
+        <color rgba="0.796078 0.823529 0.937255 1"/>
+      </material>
+    </visual>
+    <collision name="Crescent_Mount_1_collision">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Crescent_Mount_1_collision_geometry">
+        <mesh filename="meshes/Crescent_Mount_1_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial name="Crescent_Mount_1_inertial">
+      <mass value="0.604632"/>
+      <inertia ixx="0.000452" iyy="0.000751" izz="0.000416" ixy="0" ixz="0" iyz="0.000003"/>
+      <origin xyz="-0.000056 0.001013 -0.049787" rpy="0 0 0"/>
+    </inertial>
+  </link>
+  <link name="Crescent_Mount_1_2">
+    <visual name="Crescent_Mount_1_visual_2">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Crescent_Mount_1_geometry_2">
+        <mesh filename="meshes/Crescent_Mount_1_2.stl"/>
+      </geometry>
+      <material name="Crescent_Mount_1_material_2">
+        <color rgba="0.796078 0.823529 0.937255 1"/>
+      </material>
+    </visual>
+    <collision name="Crescent_Mount_1_collision_2">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Crescent_Mount_1_collision_geometry_2">
+        <mesh filename="meshes/Crescent_Mount_1_2_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial name="Crescent_Mount_1_inertial_2">
+      <mass value="0.604632"/>
+      <inertia ixx="0.000453" iyy="0.000752" izz="0.000416" ixy="0" ixz="0" iyz="0.000003"/>
+      <origin xyz="0.000056 0.001013 -0.049959" rpy="0 0 0"/>
+    </inertial>
+  </link>
+  <link name="Actuator_Mount">
+    <visual name="Actuator_Mount_visual">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Actuator_Mount_geometry">
+        <mesh filename="meshes/Actuator_Mount.stl"/>
+      </geometry>
+      <material name="Actuator_Mount_material">
+        <color rgba="0.615686 0.811765 0.929412 1"/>
+      </material>
+    </visual>
+    <collision name="Actuator_Mount_collision">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Actuator_Mount_collision_geometry">
+        <mesh filename="meshes/Actuator_Mount_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial name="Actuator_Mount_inertial">
+      <mass value="0.980836"/>
+      <inertia ixx="0.002077" iyy="0.001236" izz="0.002032" ixy="0.000021" ixz="-0.000015" iyz="0.000291"/>
+      <origin xyz="-0.000537 0.009647 -0.054717" rpy="0 0 0"/>
+    </inertial>
+  </link>
+  <link name="Crescent_Mount_1_3">
+    <visual name="Crescent_Mount_1_visual_3">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Crescent_Mount_1_geometry_3">
+        <mesh filename="meshes/Crescent_Mount_1_3.stl"/>
+      </geometry>
+      <material name="Crescent_Mount_1_material_3">
+        <color rgba="0.796078 0.823529 0.937255 1"/>
+      </material>
+    </visual>
+    <collision name="Crescent_Mount_1_collision_3">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Crescent_Mount_1_collision_geometry_3">
+        <mesh filename="meshes/Crescent_Mount_1_3_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial name="Crescent_Mount_1_inertial_3">
+      <mass value="0.604632"/>
+      <inertia ixx="0.000453" iyy="0.000752" izz="0.000416" ixy="0" ixz="0" iyz="-0.000003"/>
+      <origin xyz="-0.000056 -0.001013 -0.049959" rpy="0 0 0"/>
+    </inertial>
+  </link>
+  <link name="Crescent_Mount_1_4">
+    <visual name="Crescent_Mount_1_visual_4">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Crescent_Mount_1_geometry_4">
+        <mesh filename="meshes/Crescent_Mount_1_4.stl"/>
+      </geometry>
+      <material name="Crescent_Mount_1_material_4">
+        <color rgba="0.796078 0.823529 0.937255 1"/>
+      </material>
+    </visual>
+    <collision name="Crescent_Mount_1_collision_4">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Crescent_Mount_1_collision_geometry_4">
+        <mesh filename="meshes/Crescent_Mount_1_4_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial name="Crescent_Mount_1_inertial_4">
+      <mass value="0.604632"/>
+      <inertia ixx="0.000452" iyy="0.000751" izz="0.000416" ixy="0" ixz="0" iyz="0.000003"/>
+      <origin xyz="-0.000056 0.001013 -0.049787" rpy="0 0 0"/>
+    </inertial>
+  </link>
+  <link name="Actuator_Mount_2">
+    <visual name="Actuator_Mount_visual_2">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Actuator_Mount_geometry_2">
+        <mesh filename="meshes/Actuator_Mount_2.stl"/>
+      </geometry>
+      <material name="Actuator_Mount_material_2">
+        <color rgba="0.615686 0.811765 0.929412 1"/>
+      </material>
+    </visual>
+    <collision name="Actuator_Mount_collision_2">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Actuator_Mount_collision_geometry_2">
+        <mesh filename="meshes/Actuator_Mount_2_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial name="Actuator_Mount_inertial_2">
+      <mass value="0.980836"/>
+      <inertia ixx="0.002063" iyy="0.001252" izz="0.002035" ixy="0.000033" ixz="0.000017" iyz="-0.000294"/>
+      <origin xyz="-0.000763 0.009975 0.054717" rpy="0 0 0"/>
+    </inertial>
+  </link>
+  <link name="Actuator_Mount_3">
+    <visual name="Actuator_Mount_visual_3">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Actuator_Mount_geometry_3">
+        <mesh filename="meshes/Actuator_Mount_3.stl"/>
+      </geometry>
+      <material name="Actuator_Mount_material_3">
+        <color rgba="0.615686 0.811765 0.929412 1"/>
+      </material>
+    </visual>
+    <collision name="Actuator_Mount_collision_3">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Actuator_Mount_collision_geometry_3">
+        <mesh filename="meshes/Actuator_Mount_3_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial name="Actuator_Mount_inertial_3">
+      <mass value="0.980836"/>
+      <inertia ixx="0.002077" iyy="0.001236" izz="0.002032" ixy="-0.000021" ixz="0.000015" iyz="0.000291"/>
+      <origin xyz="-0.000537 -0.009647 0.054717" rpy="0 0 0"/>
+    </inertial>
+  </link>
+  <link name="Actuator_Mount_4">
+    <visual name="Actuator_Mount_visual_4">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Actuator_Mount_geometry_4">
+        <mesh filename="meshes/Actuator_Mount_4.stl"/>
+      </geometry>
+      <material name="Actuator_Mount_material_4">
+        <color rgba="0.615686 0.811765 0.929412 1"/>
+      </material>
+    </visual>
+    <collision name="Actuator_Mount_collision_4">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Actuator_Mount_collision_geometry_4">
+        <mesh filename="meshes/Actuator_Mount_4_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial name="Actuator_Mount_inertial_4">
+      <mass value="0.980836"/>
+      <inertia ixx="0.001252" iyy="0.002063" izz="0.002035" ixy="-0.000033" ixz="0.000294" iyz="0.000017"/>
+      <origin xyz="-0.009975 -0.000763 0.054717" rpy="0 0 0"/>
+    </inertial>
+  </link>
+  <link name="WCP_0783_Rev1">
+    <visual name="WCP_0783_Rev1_visual">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="WCP_0783_Rev1_geometry">
+        <mesh filename="meshes/WCP_0783_Rev1.stl"/>
+      </geometry>
+      <material name="WCP_0783_Rev1_material">
+        <color rgba="0.647059 0.619608 0.584314 1"/>
+      </material>
+    </visual>
+    <collision name="WCP_0783_Rev1_collision">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="WCP_0783_Rev1_collision_geometry">
+        <mesh filename="meshes/WCP_0783_Rev1_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial name="WCP_0783_Rev1_inertial">
+      <mass value="0.202993"/>
+      <inertia ixx="0.001082" iyy="0.000070" izz="0.001058" ixy="0" ixz="0" iyz="-0.000027"/>
+      <origin xyz="0 -0.072388 -0.017794" rpy="0 0 0"/>
+    </inertial>
+  </link>
+  <link name="WCP_0783_Rev1_2">
+    <visual name="WCP_0783_Rev1_visual_2">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="WCP_0783_Rev1_geometry_2">
+        <mesh filename="meshes/WCP_0783_Rev1_2.stl"/>
+      </geometry>
+      <material name="WCP_0783_Rev1_material_2">
+        <color rgba="0.647059 0.619608 0.584314 1"/>
+      </material>
+    </visual>
+    <collision name="WCP_0783_Rev1_collision_2">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="WCP_0783_Rev1_collision_geometry_2">
+        <mesh filename="meshes/WCP_0783_Rev1_2_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial name="WCP_0783_Rev1_inertial_2">
+      <mass value="0.202993"/>
+      <inertia ixx="0.000070" iyy="0.001082" izz="0.001058" ixy="0" ixz="-0.000027" iyz="0"/>
+      <origin xyz="-0.072388 0 -0.018113" rpy="0 0 0"/>
+    </inertial>
+  </link>
+  <link name="WCP_0783_Rev1_3">
+    <visual name="WCP_0783_Rev1_visual_3">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="WCP_0783_Rev1_geometry_3">
+        <mesh filename="meshes/WCP_0783_Rev1_3.stl"/>
+      </geometry>
+      <material name="WCP_0783_Rev1_material_3">
+        <color rgba="0.647059 0.619608 0.584314 1"/>
+      </material>
+    </visual>
+    <collision name="WCP_0783_Rev1_collision_3">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="WCP_0783_Rev1_collision_geometry_3">
+        <mesh filename="meshes/WCP_0783_Rev1_3_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial name="WCP_0783_Rev1_inertial_3">
+      <mass value="0.202993"/>
+      <inertia ixx="0.001082" iyy="0.000070" izz="0.001058" ixy="0" ixz="0" iyz="-0.000027"/>
+      <origin xyz="0 -0.072388 -0.017794" rpy="0 0 0"/>
+    </inertial>
+  </link>
+  <link name="WCP_0783_Rev1_4">
+    <visual name="WCP_0783_Rev1_visual_4">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="WCP_0783_Rev1_geometry_4">
+        <mesh filename="meshes/WCP_0783_Rev1_4.stl"/>
+      </geometry>
+      <material name="WCP_0783_Rev1_material_4">
+        <color rgba="0.647059 0.619608 0.584314 1"/>
+      </material>
+    </visual>
+    <collision name="WCP_0783_Rev1_collision_4">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="WCP_0783_Rev1_collision_geometry_4">
+        <mesh filename="meshes/WCP_0783_Rev1_4_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial name="WCP_0783_Rev1_inertial_4">
+      <mass value="0.202993"/>
+      <inertia ixx="0.000070" iyy="0.001082" izz="0.001058" ixy="0" ixz="-0.000027" iyz="0"/>
+      <origin xyz="-0.072388 0 -0.018113" rpy="0 0 0"/>
+    </inertial>
+  </link>
+  <link name="Ball_End_Effector">
+    <visual name="Ball_End_Effector_visual">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Ball_End_Effector_geometry">
+        <mesh filename="meshes/Ball_End_Effector.stl"/>
+      </geometry>
+      <material name="Ball_End_Effector_material">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision name="Ball_End_Effector_collision">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Ball_End_Effector_collision_geometry">
+        <mesh filename="meshes/Ball_End_Effector_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial name="Ball_End_Effector_inertial">
+      <mass value="0.032783"/>
+      <inertia ixx="0.000006" iyy="0.000006" izz="0.000006" ixy="0" ixz="0" iyz="0"/>
+      <origin xyz="0 0 0.000516" rpy="0 0 0"/>
+    </inertial>
+  </link>
+  <link name="Ball_End_Effector_2">
+    <visual name="Ball_End_Effector_visual_2">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Ball_End_Effector_geometry_2">
+        <mesh filename="meshes/Ball_End_Effector_2.stl"/>
+      </geometry>
+      <material name="Ball_End_Effector_material_2">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision name="Ball_End_Effector_collision_2">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Ball_End_Effector_collision_geometry_2">
+        <mesh filename="meshes/Ball_End_Effector_2_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial name="Ball_End_Effector_inertial_2">
+      <mass value="0.032783"/>
+      <inertia ixx="0.000006" iyy="0.000006" izz="0.000006" ixy="0" ixz="0" iyz="0"/>
+      <origin xyz="0 0 0.000516" rpy="0 0 0"/>
+    </inertial>
+  </link>
+  <link name="Ball_End_Effector_3">
+    <visual name="Ball_End_Effector_visual_3">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Ball_End_Effector_geometry_3">
+        <mesh filename="meshes/Ball_End_Effector_3.stl"/>
+      </geometry>
+      <material name="Ball_End_Effector_material_3">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision name="Ball_End_Effector_collision_3">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Ball_End_Effector_collision_geometry_3">
+        <mesh filename="meshes/Ball_End_Effector_3_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial name="Ball_End_Effector_inertial_3">
+      <mass value="0.032783"/>
+      <inertia ixx="0.000006" iyy="0.000006" izz="0.000006" ixy="0" ixz="0" iyz="0"/>
+      <origin xyz="0 0 0.000516" rpy="0 0 0"/>
+    </inertial>
+  </link>
+  <link name="Ball_End_Effector_4">
+    <visual name="Ball_End_Effector_visual_4">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Ball_End_Effector_geometry_4">
+        <mesh filename="meshes/Ball_End_Effector_4.stl"/>
+      </geometry>
+      <material name="Ball_End_Effector_material_4">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision name="Ball_End_Effector_collision_4">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry name="Ball_End_Effector_collision_geometry_4">
+        <mesh filename="meshes/Ball_End_Effector_4_collision.stl"/>
+      </geometry>
+    </collision>
+    <inertial name="Ball_End_Effector_inertial_4">
+      <mass value="0.032783"/>
+      <inertia ixx="0.000006" iyy="0.000006" izz="0.000006" ixy="0" ixz="0" iyz="0"/>
+      <origin xyz="0 0 0.000516" rpy="0 0 0"/>
+    </inertial>
+  </link>
+</robot>
